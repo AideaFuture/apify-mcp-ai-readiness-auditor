@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-ai-readiness-auditor",
+  "title": "MCP llms.txt, AI Crawler & Agent-Readiness (GEO/AEO) Auditor",
+  "description": "Zero-browser (<1.5s) GEO/AEO & AI-agent readiness auditor checking llms.txt, llms-full.txt, /.well-known/agent-card.json, robots.txt AI crawler policies (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot), sitemap.xml, JSON-LD, canonical, and OpenGraph. Returns compact (<2.5 KB) JSON scorecards optimized for MCP tools.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
