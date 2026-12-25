@@ -1,0 +1,75 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "domain": {
+      "type": "string",
+      "description": "Audited target origin/domain."
+    },
+    "geoScore": {
+      "type": "integer",
+      "description": "Deterministic GEO/AEO & AI-agent readiness score (0-100)."
+    },
+    "grade": {
+      "type": "string",
+      "description": "Letter grade derived from geoScore (A+, A, B, C, D, F)."
+    },
+    "llmsTxt": {
+      "type": "object",
+      "description": "Presence and structure of /llms.txt ({ present, bytes, sectionsCount, linksCount })."
+    },
+    "llmsFullTxt": {
+      "type": "object",
+      "description": "Presence and byte size of /llms-full.txt ({ present, bytes })."
+    },
+    "agentCard": {
+      "type": "object",
+      "description": "A2A Agent Card metadata from /.well-known/agent-card.json or /.well-known/agent.json."
+    },
+    "aiBots": {
+      "type": "object",
+      "description": "Effective robots.txt policy for GPTBot, OAI_SearchBot, ClaudeBot, PerplexityBot, Google_Extended, CCBot."
+    },
+    "structuredData": {
+      "type": "object",
+      "description": "Presence of sitemap.xml, JSON-LD schema.org types, canonical link, and OpenGraph tags."
+    },
+    "priorityFixes": {
+      "type": "array",
+      "description": "Top 5 highest-impact actionable recommendations to raise GEO/Agent-readiness score."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact Markdown scorecard (<2.5 KB total item budget) for MCP tool responses."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "GEO & AI-Readiness Scorecard",
+      "transformation": {
+        "fields": [
+          "domain",
+          "geoScore",
+          "grade",
+          "llmsTxt",
+          "agentCard",
+          "aiBots",
+          "structuredData",
+          "priorityFixes"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "geoScore": { "label": "GEO Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "llmsTxt": { "label": "llms.txt", "format": "object" },
+          "agentCard": { "label": "Agent Card", "format": "object" },
+          "aiBots": { "label": "AI Bots", "format": "object" },
+          "structuredData": { "label": "Structured Data", "format": "object" },
+          "priorityFixes": { "label": "Priority Fixes", "format": "array" }
+        }
+      }
+    }
+  }
+}
