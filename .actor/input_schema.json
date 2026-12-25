@@ -1,0 +1,34 @@
+{
+  "title": "MCP AI-Readiness & GEO/AEO Auditor Input",
+  "description": "Audit one or more websites for LLM discoverability (llms.txt, llms-full.txt), A2A agent cards, AI crawler robots.txt permissions, and structured metadata.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Domains / URLs",
+      "type": "array",
+      "description": "List of public HTTP/HTTPS URLs or domains to audit (e.g. https://apify.com).",
+      "editor": "stringList",
+      "default": ["https://apify.com"],
+      "prefill": ["https://apify.com"]
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-endpoint HTTP fetch timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 20000,
+      "default": 6000,
+      "prefill": 6000
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a compact tokenOptimizedMarkdown scorecard ready for LLM/MCP context windows.",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": ["urls"]
+}
