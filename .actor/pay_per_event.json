@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser audit runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "domain-geo-audited": {
+      "eventTitle": "Domain GEO/AI-readiness audited",
+      "eventDescription": "Charged once per successfully audited domain returning a <2.5 KB JSON scorecard. SSRF-blocked or invalid URLs are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
