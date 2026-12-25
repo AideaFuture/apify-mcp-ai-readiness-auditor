@@ -1,0 +1,33 @@
+{
+  "name": "apify-mcp-ai-readiness-auditor",
+  "version": "1.0.0",
+  "description": "Zero-browser Apify Actor & MCP tool auditing llms.txt, llms-full.txt, /.well-known/agent-card.json, AI crawler robots.txt rules, sitemap.xml, JSON-LD, canonical, and OpenGraph for GEO/AEO readiness.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/geo-auditor.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/robots-parser.mjs && node --check src/geo-auditor.mjs && node --check src/main.mjs && node --check test/geo-auditor.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "mcp",
+    "geo",
+    "aeo",
+    "llms-txt",
+    "agent-card",
+    "robots-txt",
+    "seo",
+    "ai-crawlers"
+  ]
+}
